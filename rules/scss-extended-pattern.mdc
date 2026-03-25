@@ -1,0 +1,55 @@
+---
+description: Convención de modificaciones de estilos SCSS en componentes
+globs: **/*.scss
+alwaysApply: false
+---
+
+# Convención SCSS: archivo Extended
+
+Antes de modificar o agregar estilos en cualquier componente, seguir estos pasos:
+
+## 1. Usar siempre el archivo Extended
+
+Los cambios de estilos NUNCA van en el archivo base del componente (`componentName.scss`). Siempre deben ir en el archivo `*Extended.scss`.
+
+**Verificar si existe:**
+- Buscar `componentNameExtended.scss` en la misma carpeta del componente.
+
+**Si NO existe**, crearlo y registrarlo en el archivo base:
+
+```scss
+// En componentName.scss — agregar al final, junto a los otros meta.load-css:
+@include meta.load-css('componentNameBO');
+@include meta.load-css('componentNameBots');
+@include meta.load-css('componentNameLightBox');
+@include meta.load-css('componentNameExtended'); // ← agregar esta línea
+```
+
+## 2. Respetar la especificidad del archivo base
+
+En el archivo Extended, usar los mismos selectores anidados tal como están definidos en el archivo base.
+
+```scss
+// ✅ CORRECTO — misma estructura que el archivo base
+.notification-description {
+  .notification-description-value {
+    overflow-wrap: break-word;
+  }
+}
+
+// ❌ INCORRECTO — selector aplanado o diferente al del base
+.notification-description .notification-description-value {
+  overflow-wrap: break-word;
+}
+```
+
+## 3. Nunca usar `::ng-deep`
+
+`::ng-deep` está deprecado. Para romper encapsulación si fuera necesario, usar la estructura de selectores correcta o coordinar con el equipo.
+
+```scss
+// ❌ PROHIBIDO
+::ng-deep .some-component {
+  color: red;
+}
+```
